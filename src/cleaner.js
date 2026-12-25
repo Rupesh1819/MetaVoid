@@ -28,19 +28,35 @@ function cleanJpeg(bytes) {
   const parts = [bytes.subarray(0, 2)];
   const removed = [];
   let offset = 2;
-  let foundScan = false;
+  let inScan = false;
+  let foundEnd = false;
   while (offset < bytes.length) {
+    if (inScan) {
+      const scanStart = offset;
+      let foundMarker = false;
+      while (offset < bytes.length) {
+        if (bytes[offset] !== 0xff) { offset++; continue; }
+        const markerStart = offset;
+        offset++;
+        while (offset < bytes.length && bytes[offset] === 0xff) offset++;
+        if (offset >= bytes.length) throw new Error('The JPEG scan ends inside a marker.');
+        const marker = bytes[offset];
+        if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xd7)) { offset++; continue; }
+        parts.push(bytes.subarray(scanStart, markerStart));
+        offset = markerStart;
+        inScan = false;
+        foundMarker = true;
+        break;
+      }
+      if (!foundMarker) throw new Error('The JPEG image data is incomplete.');
+      continue;
+    }
     if (bytes[offset] !== 0xff) throw new Error('The JPEG marker stream is invalid.');
     const markerStart = offset;
     while (offset < bytes.length && bytes[offset] === 0xff) offset++;
     if (offset >= bytes.length) throw new Error('The JPEG file ends inside a marker.');
     const marker = bytes[offset++];
-    if (marker === 0xda) { // Start of scan: copy all entropy-coded bytes and the end marker intact.
-      parts.push(bytes.subarray(markerStart));
-      foundScan = true;
-      break;
-    }
-    if (marker === 0xd9) { parts.push(bytes.subarray(markerStart, offset)); break; }
+    if (marker === 0xd9) { parts.push(bytes.subarray(markerStart, offset)); foundEnd = true; break; }
     if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) { parts.push(bytes.subarray(markerStart, offset)); continue; }
     if (offset + 2 > bytes.length) throw new Error('The JPEG file ends inside a segment length.');
     const length = (bytes[offset] << 8) | bytes[offset + 1];
@@ -57,8 +73,9 @@ function cleanJpeg(bytes) {
       removed.push(isExif ? 'EXIF' : isXmp ? 'XMP' : isIptc ? 'IPTC' : isJumbf ? 'JUMBF / provenance segment' : 'JPEG comment');
     } else parts.push(segment);
     offset = end;
+    if (marker === 0xda) inScan = true;
   }
-  if (!foundScan && !bytes.subarray(Math.max(0, offset - 2), offset).includes(0xd9)) throw new Error('The JPEG image data is incomplete.');
+  if (!foundEnd) throw new Error('The JPEG image data is incomplete.');
   return { data: concat(parts), removed: [...new Set(removed)], format: 'JPEG' };
 }
 
