@@ -1,0 +1,11 @@
+{
+  "name": "metavoid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private, in-browser metadata cleanup for image files.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/cleaner.js && node --check src/app.js && node --test"
+  }
+}
