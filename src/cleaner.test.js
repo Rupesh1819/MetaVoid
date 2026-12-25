@@ -20,10 +20,11 @@ function jpegSegment(marker, payload) {
 function join(...chunks) { const all = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0)); let at = 0; for (const c of chunks) { all.set(c, at); at += c.length; } return all; }
 
 test('JPEG removes EXIF, XMP, IPTC and comments while preserving image scan bytes', () => {
-  const scan = bytes(0xff, 0xda, 0, 2, 0x11, 0x22, 0xff, 0xd9);
-  const source = join(bytes(0xff, 0xd8), jpegSegment(0xe1, ascii('Exif\0\0secret')), jpegSegment(0xe1, ascii('http://ns.adobe.com/xap/1.0/\0x')), jpegSegment(0xed, ascii('iptc')), jpegSegment(0xfe, ascii('private')), jpegSegment(0xe0, ascii('JFIF')), scan);
+  const firstScan = join(jpegSegment(0xda, bytes()), bytes(0x11, 0xff, 0x00, 0x22, 0xff, 0xd2, 0x33));
+  const secondScan = join(jpegSegment(0xda, bytes()), bytes(0x44, 0x55), bytes(0xff, 0xd9));
+  const source = join(bytes(0xff, 0xd8), jpegSegment(0xe1, ascii('Exif\0\0secret')), jpegSegment(0xe0, ascii('JFIF')), firstScan, jpegSegment(0xe1, ascii('http://ns.adobe.com/xap/1.0/\0x')), jpegSegment(0xed, ascii('iptc')), jpegSegment(0xfe, ascii('private')), secondScan);
   const result = inspectAndClean(source, 'jpeg');
-  assert.deepEqual([...result.data], [...join(bytes(0xff, 0xd8), jpegSegment(0xe0, ascii('JFIF')), scan)]);
+  assert.deepEqual([...result.data], [...join(bytes(0xff, 0xd8), jpegSegment(0xe0, ascii('JFIF')), firstScan, secondScan)]);
   assert.deepEqual(result.removed.sort(), ['EXIF', 'IPTC', 'JPEG comment', 'XMP'].sort());
 });
 
