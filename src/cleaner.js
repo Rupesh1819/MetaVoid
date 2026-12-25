@@ -1,5 +1,6 @@
+import { cleanVideo } from './video.js';
+
 const textDecoder = new TextDecoder('latin1');
-const textEncoder = new TextEncoder();
 
 function bytesOf(input) {
   return input instanceof Uint8Array ? input : new Uint8Array(input);
@@ -20,7 +21,8 @@ export function inspectAndClean(input, kind) {
   const bytes = bytesOf(input);
   if (kind === 'jpeg') return cleanJpeg(bytes);
   if (kind === 'png') return cleanPng(bytes);
-  throw new Error('Only JPEG and PNG files are supported.');
+  if (kind === 'mp4' || kind === 'mov') return cleanVideo(bytes, kind);
+  throw new Error('Choose a JPEG, PNG, MP4, or MOV file.');
 }
 
 function cleanJpeg(bytes) {
@@ -103,7 +105,14 @@ function cleanPng(bytes) {
 
 export function detectFormat(file) {
   const name = file.name.toLowerCase();
-  if (file.type === 'image/jpeg' || /\.(jpe?g)$/.test(name)) return 'jpeg';
-  if (file.type === 'image/png' || name.endsWith('.png')) return 'png';
-  return null;
+  if (/\.jpe?g$/.test(name)) return 'jpeg';
+  for (const format of ['png', 'mp4', 'mov']) {
+    if (name.endsWith('.' + format)) return format;
+  }
+  return {
+    'image/jpeg': 'jpeg',
+    'image/png': 'png',
+    'video/mp4': 'mp4',
+    'video/quicktime': 'mov',
+  }[file.type] ?? null;
 }

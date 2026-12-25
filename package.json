@@ -6,6 +6,6 @@
   "description": "Private, in-browser metadata cleanup for image files.",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/cleaner.js && node --check src/app.js && node --test"
+    "check": "node --check src/cleaner.js && node --check src/video.js && node --check src/app.js && node --test"
   }
 }

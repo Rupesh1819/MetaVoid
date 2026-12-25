@@ -1,10 +1,10 @@
 # MetaVoid
 
-MetaVoid is a small, browser-only utility for removing selected identifying metadata from JPEG and PNG image files. The first version processes files locally in the browser and makes a new download; it does not upload files to a server or overwrite the originals.
+MetaVoid is a small, browser-only utility for removing selected identifying metadata from JPEG and PNG images and MP4 and MOV videos. The first version processes files locally in the browser and makes a new download; it does not upload files to a server or overwrite the originals.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder with any static file server. No package installation or build step is required.
+Serve this folder over HTTP with a static file server, such as `python -m http.server 4173`. No package installation or build step is required.
 
 Run the parser tests with Node.js 18 or later:
 
@@ -18,7 +18,9 @@ npm run check
 - JPEG: EXIF, XMP, IPTC, JUMBF/C2PA APP11 segments, and JPEG comments. ICC color profiles and image scan data are preserved.
 - PNG: `eXIf`, text metadata (`tEXt`, `zTXt`, `iTXt`), `tIME`, and `caBX` provenance chunks. Image data and ICC color profile chunks are preserved.
 
-The app rejects unsupported formats and files above 25 MB. It does not claim to find every possible metadata location or remove invisible watermarks. Metadata cleanup cannot control AI labels assigned by a social platform. Removing metadata can discard useful provenance or orientation details; inspect the downloaded copy before sharing.
+- MP4 and MOV: common descriptive container tags (including frequently used location, title, camera, and software fields). Supported boxes are replaced with equal-size zero-filled padding. Encoded streams, their offsets, and playback settings are preserved. Technical fields, timed metadata tracks, and unrecognized tags remain.
+
+The app allows 100 MB per file and 200 MB per batch. It does not claim to find every possible metadata location or remove invisible watermarks. Metadata cleanup cannot control AI labels assigned by a social platform. Removing metadata can discard useful provenance or orientation details; inspect the downloaded copy before sharing.
 
 ## Privacy and security
 

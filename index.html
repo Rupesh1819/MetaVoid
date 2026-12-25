@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f5f0" />
-    <meta name="description" content="Remove selected private metadata from image files on your device. Your files stay in your browser." />
+    <meta name="description" content="Remove selected private metadata from photos and videos on your device. Your files stay in your browser." />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>MetaVoid — private media cleanup</title>
     <link rel="stylesheet" href="./src/styles.css" />
@@ -20,8 +20,8 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FILES STAY YOURS</div>
           <h1>Share the picture.<br /><em>Keep the details private.</em></h1>
-          <p class="hero-lede">Remove selected identifying metadata from image files before you share them. Everything happens on your device.</p>
-          <a class="hero-cta" href="#cleaner">Clean an image <span aria-hidden="true">↓</span></a>
+          <p class="hero-lede">Remove selected identifying metadata from photos and videos before you share them. Everything happens on your device.</p>
+          <a class="hero-cta" href="#cleaner">Clean a file <span aria-hidden="true">↓</span></a>
           <div class="hero-proof"><span class="proof-icon">⌁</span><span><strong>Local by design</strong><small>No upload. No account. No file storage.</small></span></div>
         </div>
         <div class="hero-art" aria-label="Illustration of a photograph with private details being removed">
@@ -32,23 +32,23 @@
         </div>
       </section>
       <section class="cleaner-section" id="cleaner">
-        <div class="section-heading"><div><div class="eyebrow">THE CLEANER</div><h2>A little less attached.</h2></div><p>Choose an image to inspect and remove common metadata. Your original stays untouched.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">THE CLEANER</div><h2>A little less attached.</h2></div><p>Choose a photo or video to inspect and remove common metadata. Your original stays untouched.</p></div>
         <div class="workspace">
-          <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose JPEG or PNG files">
-            <input id="file-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden />
+          <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose JPEG, PNG, MP4, or MOV files">
+            <input id="file-input" type="file" accept="image/jpeg,image/png,video/mp4,video/quicktime,.jpg,.jpeg,.png,.mp4,.mov" multiple hidden />
             <div class="upload-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-3" /></svg></div>
-            <h3>Drop your images here</h3><p>or <button type="button" class="text-button" id="browse-button">browse files</button></p>
-            <div class="file-chips"><span>JPG</span><span>PNG</span><span>Up to 25 MB each</span></div>
+            <h3>Drop your photos or videos here</h3><p>or <button type="button" class="text-button" id="browse-button">browse files</button></p>
+            <div class="file-chips"><span>JPG</span><span>PNG</span><span>MP4</span><span>MOV</span><span>Up to 100 MB each</span></div>
           </div>
           <div class="work-side"><div class="privacy-card"><div class="privacy-card-icon">⌂</div><div><h3>Runs on this device</h3><p>Your files are processed in this browser tab and are never sent to a server.</p></div><span class="lock-mark" aria-hidden="true">●</span></div>
-            <div class="what-card"><h3>What gets cleaned</h3><div class="what-line"><span class="check">✓</span><span>Location, camera, and descriptive tags</span></div><div class="what-line"><span class="check">✓</span><span>Common embedded provenance metadata</span></div><div class="what-line kept-line"><span class="keep-dot"></span><span>Image pixels and color profile are preserved</span></div><div class="what-foot">JPEG and PNG files only · Original files are never overwritten</div></div></div>
+            <div class="what-card"><h3>What gets cleaned</h3><div class="what-line"><span class="check">✓</span><span>Location, camera, and descriptive tags</span></div><div class="what-line"><span class="check">✓</span><span>Supported metadata varies by format</span></div><div class="what-line kept-line"><span class="keep-dot"></span><span>Image, video, and audio are never re-encoded</span></div><div class="what-foot">Up to 200 MB per batch · Originals stay untouched</div></div></div>
         </div>
         <div id="results" class="results" aria-live="polite"></div>
         <p class="label-note"><span>ⓘ</span> Removing metadata does not guarantee that a social platform’s AI label will change. Platforms can use other signals, and this tool does not remove invisible watermarks.</p>
       </section>
-      <section class="steps-section" id="how"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. Your device.</h2><div class="steps-grid"><article class="step"><span class="step-no">01</span><div class="step-icon">↥</div><h3>Choose a file</h3><p>Select a JPEG or PNG from your device. It never leaves your browser.</p></article><article class="step"><span class="step-no">02</span><div class="step-icon">✳</div><h3>Clean its details</h3><p>MetaVoid removes common metadata while keeping the encoded image content.</p></article><article class="step"><span class="step-no">03</span><div class="step-icon">↓</div><h3>Save a copy</h3><p>Download a cleaned copy. Your original remains exactly where it was.</p></article></div></section>
+      <section class="steps-section" id="how"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. Your device.</h2><div class="steps-grid"><article class="step"><span class="step-no">01</span><div class="step-icon">↥</div><h3>Choose a file</h3><p>Select a JPEG, PNG, MP4, or MOV from your device. It never leaves your browser.</p></article><article class="step"><span class="step-no">02</span><div class="step-icon">✳</div><h3>Clean its details</h3><p>MetaVoid removes common metadata while keeping the encoded media.</p></article><article class="step"><span class="step-no">03</span><div class="step-icon">↓</div><h3>Save a copy</h3><p>Download a cleaned copy. Your original remains exactly where it was.</p></article></div></section>
       <section class="privacy-section" id="privacy"><div class="privacy-copy"><div class="eyebrow">A QUIETER KIND OF PRIVACY</div><h2>Your photo stays<br /><em>on your side.</em></h2><p>MetaVoid has no upload endpoint, account system, analytics, or file database. Processing is done locally in your browser.</p><a href="./privacy.html">Read the privacy notice <span>↗</span></a></div><div class="privacy-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>✓</span></div><div class="orbit-label orbit-label-a">LOCAL PROCESSING</div><div class="orbit-label orbit-label-b">NO UPLOADS</div><div class="orbit-label orbit-label-c">NO ACCOUNT</div></div></section>
-      <section class="faq-section"><div class="eyebrow">GOOD TO KNOW</div><h2>Clear answers.</h2><details><summary>Will this remove an “AI generated” label from Instagram?</summary><p>No. This tool removes supported embedded metadata only. A platform can use image analysis, invisible watermarks, or other signals, and may keep its label.</p></details><details><summary>Does the cleaned image look different?</summary><p>The JPEG image stream and PNG image data are copied unchanged. Metadata-only changes should not alter decoded pixels. Some viewers may rely on metadata such as orientation, so check the downloaded copy before sharing.</p></details><details><summary>Does it remove every kind of metadata?</summary><p>No. This version supports common metadata segments in JPEG and PNG. Other formats, unusual metadata locations, and invisible watermarks are outside its scope.</p></details><details><summary>Does MetaVoid store my files?</summary><p>No. Processing happens in the active browser tab. When you close it, the page no longer has access to the selected files.</p></details></section>
+      <section class="faq-section"><div class="eyebrow">GOOD TO KNOW</div><h2>Clear answers.</h2><details><summary>Will this remove an “AI generated” label from Instagram?</summary><p>No. This tool removes supported embedded metadata only. A platform can use image analysis, invisible watermarks, or other signals, and may keep its label.</p></details><details><summary>Does cleanup affect media quality?</summary><p>Encoded image, video, and audio data stay unchanged. Metadata-only changes should not alter decoded pixels. Some viewers may rely on metadata such as orientation, so check the downloaded copy before sharing.</p></details><details><summary>Does it remove every kind of metadata?</summary><p>No. This version supports common photo metadata and descriptive MP4 and MOV tags. Technical fields, timed metadata tracks, unknown tags, and invisible watermarks may remain. If the result says nothing was removed, check what your camera or editor embedded.</p></details><details><summary>Does MetaVoid store my files?</summary><p>No. Processing happens in the active browser tab. When you close it, the page no longer has access to the selected files.</p></details></section>
     </main>
     <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>metavoid</span></a><span>Less hidden data. More peace of mind.</span><div><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="https://github.com/Rupesh1819/MetaVoid" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
     <div id="toast" class="toast" role="status"></div>

@@ -45,11 +45,49 @@ test('PNG removes selected metadata chunks while preserving image and color chun
 test('rejects malformed files and unsupported formats', () => {
   assert.throws(() => inspectAndClean(bytes(1, 2, 3), 'jpeg'), /valid JPEG/);
   assert.throws(() => inspectAndClean(bytes(1, 2, 3), 'png'), /valid PNG/);
-  assert.throws(() => inspectAndClean(bytes(1), 'webp'), /Only JPEG and PNG/);
+  assert.throws(() => inspectAndClean(bytes(1), 'webp'), /Choose a JPEG, PNG, MP4, or MOV/);
 });
 
 test('detects formats by MIME type or filename', () => {
   assert.equal(detectFormat({ name: 'photo.JPG', type: '' }), 'jpeg');
   assert.equal(detectFormat({ name: 'photo', type: 'image/png' }), 'png');
   assert.equal(detectFormat({ name: 'clip.webp', type: 'image/webp' }), null);
+  assert.equal(detectFormat({ name: 'clip.MOV', type: 'video/mp4' }), 'mov');
+  assert.equal(detectFormat({ name: 'clip', type: 'video/mp4' }), 'mp4');
+});
+
+function box(type, ...payload) {
+  const data = join(...payload);
+  const header = new Uint8Array(8);
+  new DataView(header.buffer).setUint32(0, data.length + 8);
+  header.set(Uint8Array.from(type, char => char.charCodeAt(0)), 4);
+  return join(header, data);
+}
+
+for (const kind of ['mp4', 'mov']) {
+  test(`${kind}: clears tags while preserving sample offsets and bytes`, () => {
+    const flags = new Uint8Array(4);
+    const media = box('mdat', bytes(0, 12, 33, 0, 255));
+    const track = box('trak', box('tkhd', bytes(5, 19)));
+    const handler = box('hdlr', new Uint8Array(8), ascii('mdta'));
+    const description = box('meta', ...(kind === 'mp4' ? [flags] : []), handler, box('ilst', ascii('private note')));
+    const location = box('©xyz', ascii('+12.34+056.78/'));
+    const padding = atom => box('free', new Uint8Array(atom.length - 8));
+    const technical = box('meta', flags, box('hdlr', new Uint8Array(8), ascii('pict')), box('iloc', bytes(1, 2, 3)));
+    const movie = box('moov', track, box('udta', description, location), technical);
+    const source = join(movie, media);
+    const expected = join(box('moov', track, box('udta', padding(description), padding(location)), technical), media);
+    const result = inspectAndClean(source, kind);
+    assert.deepEqual(result.removed, ['Descriptive container tags', 'Location']);
+    assert.deepEqual(result.data, expected);
+    assert.deepEqual(source, join(movie, media));
+    const secondPass = inspectAndClean(result.data, kind);
+    assert.deepEqual(secondPass.removed, []);
+    assert.deepEqual(secondPass.data, expected);
+  });
+}
+
+test('video rejects truncated boxes and input without media data', () => {
+  assert.throws(() => inspectAndClean(box('moov'), 'mp4'), /self-contained/);
+  assert.throws(() => inspectAndClean(bytes(0, 0, 0, 30, 109, 100, 97, 116), 'mov'), /invalid box size/);
 });
